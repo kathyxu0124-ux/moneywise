@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === Base Palette: Deep Navy Financial Theme === */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    /* Cards with glass-morphism feel */
+    --card: 222 44% 9%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 44% 11%;
+    --popover-foreground: 210 40% 96%;
+
+    /* Primary: Electric Blue accent */
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 6%;
+    --primary-glow: 217 91% 72%;
+
+    /* Secondary: Subtle surface */
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 40% 90%;
+
+    /* Muted tones */
+    --muted: 222 25% 16%;
+    --muted-foreground: 215 20% 55%;
+
+    /* Accent */
+    --accent: 222 30% 14%;
+    --accent-foreground: 210 40% 96%;
+
+    /* Destructive / Expense: Coral Rose */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders & Inputs */
+    --border: 222 20% 18%;
+    --input: 222 20% 15%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* === Semantic Financial Colors === */
+    --income: 152 69% 45%;
+    --income-foreground: 152 69% 98%;
+    --income-muted: 152 40% 15%;
+
+    --expense: 0 72% 58%;
+    --expense-foreground: 0 72% 98%;
+    --expense-muted: 0 40% 15%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 10%;
+
+    /* Surface layers */
+    --surface: 222 40% 10%;
+    --surface-elevated: 222 38% 13%;
+
+    /* === Design Tokens === */
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(240 80% 65%));
+    --gradient-income: linear-gradient(135deg, hsl(152 69% 45%), hsl(170 60% 50%));
+    --gradient-expense: linear-gradient(135deg, hsl(0 72% 58%), hsl(340 65% 55%));
+    --gradient-surface: linear-gradient(180deg, hsl(222 44% 9%), hsl(222 47% 7%));
+    --gradient-glass: linear-gradient(135deg, hsl(222 40% 12% / 0.6), hsl(222 40% 8% / 0.4));
+    --gradient-shimmer: linear-gradient(90deg, transparent 0%, hsl(217 91% 60% / 0.08) 50%, transparent 100%);
+
+    /* Shadows */
+    --shadow-elegant: 0 8px 32px -8px hsl(217 91% 60% / 0.15);
+    --shadow-glow: 0 0 40px hsl(217 91% 60% / 0.2);
+    --shadow-card-hover: 0 12px 40px -12px hsl(217 91% 60% / 0.25);
+    --shadow-income: 0 4px 20px -4px hsl(152 69% 45% / 0.3);
+    --shadow-expense: 0 4px 20px -4px hsl(0 72% 58% / 0.3);
+
+    /* Transitions */
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Category colors (for charts) */
+    --category-food: 24 95% 53%;
+    --category-transport: 199 89% 48%;
+    --category-shopping: 280 68% 60%;
+    --category-housing: 152 69% 45%;
+    --category-entertainment: 340 75% 55%;
+    --category-health: 168 76% 42%;
+    --category-education: 217 91% 60%;
+    --category-other: 222 20% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+
+  /* Number input - hide spinners */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .shimmer-bg {
+    background-image: var(--gradient-shimmer);
+    background-size: 200% 100%;
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .income-glow {
+    box-shadow: var(--shadow-income);
+  }
+
+  .expense-glow {
+    box-shadow: var(--shadow-expense);
+  }
+
+  .chart-tooltip {
+    background: hsl(var(--surface-elevated)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-elegant) !important;
+  }
+}
+
+@layer utilities {
+  .transition-fast {
+    transition: var(--transition-fast);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-spring {
+    transition: var(--transition-spring);
+  }
+}
